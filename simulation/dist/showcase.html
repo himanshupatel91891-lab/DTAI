@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Crop Storage Monitor · Showcase sheet</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .sheet { max-width: 800px; margin-block: 30px; }
+    .sheet h1 { font-size: 2rem; line-height: 1.12; margin-block: 8px; }
+    .sheet h2 { font-size: 1.2rem; margin-block: 15px 6px; }
+    .sheet p, .sheet dd, .sheet li { margin-block: 3px; }
+    .sheet dl { display: grid; grid-template-columns: minmax(130px, 0.36fr) 1fr; gap: 4px 13px; }
+    .sheet dt { font-weight: 700; }
+    .sheet dd { margin-inline-start: 0; }
+    .sheet a { color: var(--accent-deep); text-decoration: underline; }
+    .sheet ol, .sheet ul { margin-block: 4px; padding-inline-start: 21px; }
+    .sheet .architecture { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--paper); font-weight: 650; }
+    @media (max-width: 550px) { .sheet dl { grid-template-columns: 1fr; } }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { color: #161616; background: white; font-size: 10.5pt; }
+      .sheet { width: 100%; margin: 0; }
+      .sheet h1 { font-size: 22pt; }
+      .sheet h2 { font-size: 13pt; margin-block: 10px 4px; }
+      .sheet .screen-only { display: none; }
+      .sheet a { color: #161616; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap sheet">
+  <p class="screen-only"><a href="index.html">Back to simulator</a> · <a href="offline-sources.pdf">Offline source notes (PDF)</a></p>
+  <p>DTAI · Team 13 · JK Lakshmipat University</p>
+  <h1>Shared Crop Storage Monitor</h1>
+  <p>Showcase architecture, data and questions</p>
+
+  <h2>Architecture</h2>
+  <p class="architecture">Crate air &amp; modeled pulp → simulated DHT22 air reading → ESP32 rules and harvest timer → OLED, serial log and JSON preview</p>
+  <p>The storage model also feeds the chart, colour changes and condensation in the 3D scene. The Pulp and Quality readings come from the model. The controller uses DHT22 air readings and age.</p>
+
+  <h2>One-minute demo</h2>
+  <ol>
+    <li>Start the 60 s tour in the simulator. Point out the air and pulp readings.</li>
+    <li>At 18 s, the crate opens. At 28 s, it closes. Show how air cools faster than pulp. At 36 s, point out saturation and the 3D condensation.</li>
+    <li>At 42 s, cooling is interrupted. The shaded chart interval shows the jump to hour 60. The clock holds at 60 h with Sell soon on the monitor.</li>
+  </ol>
+  <p>Open the simulator with <code>?case=3</code> to start a fresh copy of the third report case, the hot 12-hour batch.</p>
+
+  <h2>Questions from judges</h2>
+  <dl>
+    <dt>Is this real data?</dt><dd>The website uses simulated sensor readings. UC Davis provides the published storage targets.</dd>
+    <dt>How accurate is the sensor?</dt><dd>The AM2302 manual gives nominal ±0.5 °C and typical ±2% RH under its specified non-condensing conditions. The demo polls every two real seconds.</dd>
+    <dt>Why 48 hours?</dt><dd>It is a project decision cutoff for a hot batch. The 96-hour rule is also a project assumption. The quality index uses cumulative exposure.</dd>
+    <dt>Has it been validated?</dt><dd>The simulator can reproduce the report cases and its model can be tested in code. Field data, calibration and produce measurements are still needed to validate physical predictions.</dd>
+  </dl>
+
+  <h2>Physical prop</h2>
+  <p>Mount the DHT22 near the produce, in shade and away from the ESP32. Use one GPIO for sensor data, an I²C OLED and a batch-reset push button. Bench-check readings against a reference thermometer and hygrometer before the presentation. The current demonstration uses the browser and offline 3D model.</p>
+
+  <h2>Data sources</h2>
+  <ul>
+    <li>Storage targets and ethylene response. <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/tomato">UC Davis tomato</a> · <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/cucumber">UC Davis cucumber</a> · <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/mango">UC Davis mango</a></li>
+    <li>Sensor specifications and humidity conversion. <a href="https://www.aosong.com/uploadfiles/2025/04/20250417105409216.pdf">Aosong AM2302 manual</a> · <a href="https://cdn.knmi.nl/knmi/pdf/bibliotheek/knmipubDIV/handboekwaarnemingen.pdf">KNMI handbook</a></li>
+    <li>Temperature-dependent quality changes. <a href="https://repositorio.ucp.pt/entities/publication/30b2b851-58fb-4b71-acd8-3fcc3695ced7">Experimental tomato storage study</a></li>
+  </ul>
+</main>
+</body>
+</html>

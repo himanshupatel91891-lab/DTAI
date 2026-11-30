@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaece3">
+  <meta name="description" content="Explore a 3D crop storage monitor and compare simulated readings with published guidance for tomatoes, cucumbers and mangoes.">
+  <title>Shared Crop Storage Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="crop-guidance.js" defer></script>
+  <script src="storage-physics.js" defer></script>
+  <script src="storage-chart.js" defer></script>
+  <script src="storage-records.js" defer></script>
+  <script src="storage-model.js" defer></script>
+  <script src="simulation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#simulator">Skip to simulator</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true"><span></span></span>
+        <span>Storage Monitor<small>DESIGN THINKING WITH AI</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#simulator" class="primary-link">Simulator</a>
+        <a href="#history">Live data</a>
+        <a href="#batches">Batch history</a>
+        <a href="#market">Mandi prices</a>
+        <a href="#scenarios">Test cases</a>
+        <a href="#project">Methodology</a>
+      </nav>
+      <span class="team">Team 13 <span aria-hidden="true">·</span> JKLU</span>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <img class="intro-image" src="tomato-crate.jpg" width="1100" height="563" alt="" fetchpriority="high">
+      <div class="intro-content">
+        <p class="intro-topic">Postharvest monitoring</p>
+        <h1 id="page-title">Crop Storage<br>Simulator<span>.</span></h1>
+        <p class="intro-description">Explore how temperature, humidity and time affect a batch of tomatoes, cucumbers or mangoes.</p>
+        <div class="intro-actions">
+          <a class="intro-primary" href="#simulator">Open simulator <span aria-hidden="true">↘</span></a>
+          <a class="intro-secondary" href="#project">Project methodology</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section simulator" aria-labelledby="simulator-title">
+      <div class="section-heading">
+        <h2 id="simulator-title">Simulation workbench</h2>
+        <p>Set storage conditions and inspect how the crate, sensor and controller respond.</p>
+      </div>
+      <div class="operating-deck">
+        <div class="viewport">
+          <div id="model" class="model-stage" role="region" aria-label="3D storage monitor">
+            <canvas id="storage-view" aria-label="Interactive 3D model of a produce crate, DHT22 sensor, ESP32 and OLED">
+              The model shows a sensor next to a produce crate wired to a controller and display. The component walkthrough explains the same flow.
+            </canvas>
+            <div class="viewport-heading">
+              <span>Storage bench</span>
+              <span class="model-caption">Drag to orbit</span>
+            </div>
+            <p class="model-fallback">The 3D canvas is unavailable. Use the live readings below to follow the simulation.</p>
+            <div class="model-controls" role="group" aria-label="Model view controls">
+              <button type="button" data-view="left" aria-label="Rotate left">←</button>
+              <button type="button" data-view="right" aria-label="Rotate right">→</button>
+              <button type="button" data-view="in" aria-label="Zoom in">+</button>
+              <button type="button" data-view="out" aria-label="Zoom out">−</button>
+              <button type="button" data-view="reset">Reset view</button>
+            </div>
+          </div>
+          <div class="viewport-status">
+            <span><span class="viewport-dot" aria-hidden="true"></span><span id="viewport-crate">Crate closed</span></span>
+            <span id="viewport-crop">Tomato batch</span>
+          </div>
+          <div class="model-readout" id="model-readout" data-status="monitor" role="group" aria-label="Live storage monitor">
+            <div class="model-readout-heading">
+              <p class="model-result" id="model-result" role="status">Conditions acceptable: continue monitoring</p>
+              <a href="#monitor-title">Why this action?</a>
+            </div>
+            <dl>
+              <div><dt id="model-air-label">Air temperature</dt><dd id="model-air">12 °C</dd></div>
+              <div><dt id="model-humidity-label">Humidity</dt><dd id="model-humidity">92% RH</dd></div>
+              <div><dt id="model-hours-label">Batch age</dt><dd id="model-hours">10 h</dd></div>
+              <div><dt>Modeled pulp</dt><dd id="model-pulp">12 °C</dd></div>
+              <div><dt>Crate surface</dt><dd id="model-moisture">Dry</dd></div>
+            </dl>
+          </div>
+          <div class="model-steps" role="group" aria-label="Inspect a model component">
+            <button type="button" data-component="crate" aria-pressed="true">Batch &amp; timer</button>
+            <button type="button" data-component="sensor" aria-pressed="false">DHT22 sensor</button>
+            <button type="button" data-component="controller" aria-pressed="false">ESP32 controller</button>
+            <button type="button" data-component="screen" aria-pressed="false">OLED display</button>
+          </div>
+        </div>
+        <section class="panel inputs" aria-labelledby="inputs-title">
+          <div class="panel-heading"><h3 id="inputs-title" tabindex="-1">Simulated inputs</h3></div>
+          <div class="crop-control">
+            <label for="crop">Crop</label>
+            <select id="crop">
+              <option value="tomato">Tomato · mature-green</option>
+              <option value="cucumber">Cucumber · slicing</option>
+              <option value="mango">Mango · mature-green</option>
+            </select>
+          </div>
+          <div class="control">
+            <div class="control-title">
+              <label for="temperature"><span class="mini-icon temp-icon" aria-hidden="true"></span>Air temperature target</label>
+              <div class="entry"><input id="temperature-value" type="number" min="-40" max="80" step="0.1" value="12" aria-label="Temperature in degrees Celsius"><span>°C</span></div>
+            </div>
+            <input id="temperature" type="range" min="-40" max="80" step="0.1" value="12" aria-label="Temperature in degrees Celsius">
+            <div class="scale" aria-hidden="true"><span>−40 °C</span><span>80 °C</span></div>
+          </div>
+          <div class="control">
+            <div class="control-title">
+              <label for="humidity"><span class="mini-icon humidity-icon" aria-hidden="true"></span>Relative humidity target</label>
+              <div class="entry"><input id="humidity-value" type="number" min="0" max="100" step="0.1" value="92" aria-label="Relative humidity percentage"><span>%</span></div>
+            </div>
+            <input id="humidity" type="range" min="0" max="100" step="0.1" value="92" aria-label="Relative humidity percentage">
+            <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+          </div>
+          <div class="control">
+            <div class="control-title">
+              <label for="hours"><span class="mini-icon clock-icon" aria-hidden="true"></span>Time since harvest</label>
+              <div class="entry"><input id="hours-value" type="number" min="0" max="672" step="0.1" value="10" aria-label="Hours since harvest"><span>h</span></div>
+            </div>
+            <input id="hours" type="range" min="0" max="672" step="0.1" value="10" aria-label="Hours since harvest">
+            <div class="scale" aria-hidden="true"><span>0 h</span><span>672 h · 28 days</span></div>
+            <p class="batch-note">Release the slider to apply the preview. Forward edits simulate exposure at the current settings. Rewinding keeps accrued quality loss.</p>
+          </div>
+          <div class="timer">
+            <button type="button" id="play" class="button button-fill">Run timer</button>
+            <button type="button" id="new-batch" class="button button-quiet">Reset batch</button>
+            <label for="speed">Speed</label>
+            <select id="speed" aria-describedby="timer-label">
+              <option value="1">1×</option><option value="60">60×</option>
+              <option value="600">600×</option><option value="3600" selected>3,600×</option>
+            </select>
+            <span id="timer-label">1 simulated h per real second</span>
+          </div>
+          <div class="timer">
+            <button type="button" id="door" class="button button-quiet" aria-pressed="false">Open crate</button>
+            <button type="button" id="tour" class="button button-quiet">Start 60 s tour</button>
+          </div>
+          <p class="batch-note" id="door-note">Opening exchanges air with a simulated room at 30 °C and 55% RH.</p>
+          <label class="ethylene-control" id="ethylene-control" hidden><input type="checkbox" id="ethylene"> Nearby ripening tomatoes (shared air)</label>
+          <p class="batch-note" id="save-status">Batch autosaves in this browser and resumes paused.</p>
+        </section>
+      </div>
+      <div class="readout-deck">
+        <section class="panel walkthrough" aria-labelledby="walkthrough-title">
+          <h3 id="walkthrough-title">Component walkthrough</h3>
+          <div class="component-description" aria-live="polite">
+            <h4 id="component-title">Batch &amp; timer</h4>
+            <p id="component-copy">Load the crate and press the batch button. The ESP32 resets the harvest clock and starts counting elapsed hours.</p>
+          </div>
+          <div class="model-live">
+            <div class="model-batch-actions">
+              <button type="button" id="model-batch" class="button button-fill">Load new batch</button>
+              <button type="button" id="model-door" class="button button-quiet" aria-pressed="false">Open crate</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel monitor" aria-labelledby="monitor-title">
+          <div class="panel-heading">
+            <h3 id="monitor-title">Monitor display</h3>
+            <span class="display-label"><span aria-hidden="true"></span> OLED SIMULATION</span>
+          </div>
+          <p class="batch-note" id="sensor-status">Report snapshot</p>
+          <div class="display" id="display" data-status="monitor">
+            <div class="readings" aria-label="Simulated readings">
+              <div><span class="reading-label">TEMP</span><div class="reading"><span id="temperature-reading">12</span><small>°C</small></div></div>
+              <div><span class="reading-label">HUMIDITY</span><div class="reading"><span id="humidity-reading">92</span><small>%</small></div></div>
+              <div><span class="reading-label" id="hours-label">ELAPSED</span><div class="reading"><span id="hours-reading">10</span><small>h</small></div></div>
+            </div>
+            <div class="recommendation" role="status" aria-live="polite">
+              <span class="signal" id="signal" aria-hidden="true">✓</span>
+              <div>
+                <span class="recommendation-label" id="result-type">PROJECT REPORT ACTION</span>
+                <p id="recommendation">Conditions acceptable: continue monitoring</p>
+              </div>
+            </div>
+          </div>
+          <div class="reason">
+            <h4 id="reason-title">Why this action?</h4>
+            <p id="reason">Temperature is 15 °C or lower, humidity is 85–95%, and the batch is 48 hours old or less.</p>
+          </div>
+          <div class="reference">
+            <h4>Published storage reference for air</h4>
+            <p id="target">12.5–15 °C · 90–95% RH</p>
+            <p id="comparison">Temperature is below the published target. Humidity is within range.</p>
+            <p id="storage-context"></p>
+            <p id="cold-note" class="cold-note" hidden></p>
+            <a id="crop-source" href="https://postharvest.ucdavis.edu/produce-facts-sheets/tomato">UC Davis tomato fact sheet</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="history" class="section" aria-labelledby="history-title">
+      <div class="section-heading">
+        <h2 id="history-title">Storage history</h2>
+        <p>Watch the air change first, then the pulp. The quality index accumulates the effect of storage conditions.</p>
+        <a class="section-action" href="#batches">Save or review batches</a>
+      </div>
+      <div class="panel history-panel">
+        <div class="history-stats">
+          <div><span>Quality index</span><strong id="quality">100 / 100</strong></div>
+          <div><span>Modeled time to quality threshold</span><strong id="shelf-life">—</strong></div>
+          <div><span>Modeled pulp temperature</span><strong id="pulp">12 °C</strong></div>
+          <div><span>Surface moisture</span><strong id="condensation">Dry</strong></div>
+        </div>
+        <p id="chart-caption" class="batch-note">Green bands show published storage targets. The dashed red line marks the illustrative 30/100 quality threshold. Presets begin at 100 because prior exposure is unknown.</p>
+        <div class="chart-key" aria-label="Chart legend"><span>Air</span><span>Pulp</span><span>Humidity</span><span>Quality</span><span id="fast-forward-key" hidden>Fast-forwarded exposure</span></div>
+        <canvas id="history-chart" tabindex="0" aria-label="Time series for modeled air, pulp, relative humidity and quality" aria-describedby="chart-help chart-summary"></canvas>
+        <p id="chart-help" class="batch-note">Hover, tap or use the arrow keys on the chart to inspect a sample.</p>
+        <output id="chart-sample" class="chart-sample" hidden></output>
+        <p id="chart-summary" class="batch-note"></p>
+        <p class="batch-note">Time to threshold assumes current conditions continue and is shown when both temperatures are 0–40 °C. The controller can recommend action sooner.</p>
+        <p class="batch-note">To see condensation, load <strong>Heat after harvest</strong>, set the air temperature target to 13 °C, and run the timer.</p>
+      </div>
+      <div class="diagnostics">
+        <section class="panel diagnostic">
+          <div class="panel-heading"><h3>Serial log</h3><button type="button" id="fault" class="button button-quiet" disabled>Simulate read failure</button></div>
+          <pre id="serial-log" tabindex="0" aria-label="Simulated serial log"></pre>
+          <p class="batch-note">Run the timer outside the tour to demo a missed read and watch the next poll recover.</p>
+        </section>
+        <section class="panel diagnostic">
+          <div class="panel-heading"><h3>Telemetry preview</h3></div>
+          <pre id="telemetry" aria-label="Example telemetry payload"></pre>
+          <p class="batch-note">Local JSON preview for an eventual MQTT connection.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="batches" class="section" aria-labelledby="batches-title">
+      <div class="section-heading">
+        <h2 id="batches-title">Batch history</h2>
+        <p>Save the current batch before starting another. Saved batches keep a copy of the chart as it was when you saved it.</p>
+      </div>
+      <div class="panel records-panel">
+        <form id="batch-history-form" class="record-form">
+          <label for="saved-batch-name">Batch name <span class="batch-note">(optional)</span>
+            <input id="saved-batch-name" type="text" maxlength="60" placeholder="e.g. Monday tomato lot">
+          </label>
+          <button class="button button-fill" type="submit">Save current batch</button>
+        </form>
+        <p id="batch-history-status" class="batch-note" role="status"></p>
+        <p id="saved-batch-empty" class="batch-note">No batches saved yet. Saved batches are stored on this device.</p>
+        <div id="saved-batch-detail" class="saved-batch-detail" hidden>
+          <div class="record-form">
+            <label for="saved-batch-select">Saved batch
+              <select id="saved-batch-select"></select>
+            </label>
+            <button id="export-saved-batch" class="button button-quiet" type="button">Download CSV</button>
+          </div>
+          <p id="saved-batch-caption" class="batch-note"></p>
+          <div class="chart-key" aria-label="Saved chart legend"><span>Air</span><span>Pulp</span><span>Humidity</span><span>Quality</span><span id="saved-batch-fast-forward-key" hidden>Fast-forwarded exposure</span></div>
+          <canvas id="saved-batch-chart" tabindex="0" aria-label="Saved history of modeled air, pulp, humidity and quality" aria-describedby="saved-batch-caption chart-help"></canvas>
+          <output id="saved-batch-sample" class="chart-sample" hidden></output>
+        </div>
+      </div>
+    </section>
+
+    <section id="market" class="section" aria-labelledby="market-title">
+      <div class="section-heading">
+        <h2 id="market-title">Mandi prices</h2>
+        <p>Look up a price for your crop, then record the market, date and quote. Add the batch weight to estimate its gross value before fees and transport.</p>
+        <a class="section-action" href="https://www.enam.gov.in/web/dashboard/live_price" target="_blank" rel="noopener noreferrer">Look up current prices on e-NAM ↗</a>
+      </div>
+      <div class="panel records-panel">
+        <form id="market-price-form" class="market-form">
+          <div class="market-fields">
+            <label for="market-crop">Crop
+              <select id="market-crop">
+                <option value="tomato">Tomato</option>
+                <option value="cucumber">Cucumber</option>
+                <option value="mango">Mango</option>
+              </select>
+            </label>
+            <label for="market-name">Mandi or buyer
+              <input id="market-name" type="text" maxlength="80" placeholder="e.g. Jaipur mandi" pattern=".*\S.*" required>
+            </label>
+            <label for="market-date">Quote date
+              <input id="market-date" type="date" required>
+            </label>
+            <label for="market-price">Quoted price (₹)
+              <input id="market-price" type="number" inputmode="decimal" min="0.01" step="0.01" max="10000000" required>
+            </label>
+            <label for="market-unit">Quoted per
+              <select id="market-unit">
+                <option value="quintal">Quintal (100 kg)</option>
+                <option value="kg">Kilogram (kg)</option>
+              </select>
+            </label>
+            <label for="market-weight">Batch weight (kg) <span class="batch-note">(optional)</span>
+              <input id="market-weight" type="number" inputmode="decimal" min="0.01" step="0.01" max="10000000">
+            </label>
+          </div>
+          <dl class="market-results">
+            <div><dt>Price per kilogram</dt><dd id="market-rate">—</dd></div>
+            <div><dt>Estimated gross value</dt><dd><output id="market-total" for="market-price market-unit market-weight">—</output></dd></div>
+          </dl>
+          <div class="market-actions">
+            <button class="button button-fill" type="submit">Save quote</button>
+            <p id="market-save-status" class="batch-note" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="scenarios" class="section" aria-labelledby="scenarios-title">
+      <div class="section-heading">
+        <h2 id="scenarios-title">Tomato report test cases</h2>
+        <p id="scenarios-intro">Select a case to load the inputs and compare the prototype action with the published targets.</p>
+      </div>
+      <div class="scenarios" id="scenario-list">
+        <button class="scenario" data-case="0" data-tone="monitor" aria-pressed="true">
+          <strong>Cool storage</strong><span class="case-values">12 °C · 92% RH · 10 h</span><span class="case-result">Continue monitoring</span>
+        </button>
+        <button class="scenario" data-case="1" data-tone="review" aria-pressed="false">
+          <strong>Warm storage</strong><span class="case-values">20 °C · 90% RH · 24 h</span><span class="case-result">Review short-term storage</span>
+        </button>
+        <button class="scenario" data-case="2" data-tone="cool" aria-pressed="false">
+          <strong>Heat after harvest</strong><span class="case-values">32 °C · 70% RH · 12 h</span><span class="case-result">Check cold-storage options</span>
+        </button>
+        <button class="scenario" data-case="3" data-tone="sell" aria-pressed="false">
+          <strong>Prolonged heat</strong><span class="case-values">32 °C · 70% RH · 60 h</span><span class="case-result">Sell soon</span>
+        </button>
+        <button class="scenario" data-case="4" data-tone="sell" aria-pressed="false">
+          <strong>Older batch</strong><span class="case-values">14 °C · 92% RH · 110 h</span><span class="case-result">Sell soon</span>
+        </button>
+        <button class="scenario" data-case="5" data-tone="review" aria-pressed="false">
+          <strong>High humidity</strong><span class="case-values">14 °C · 98% RH · 20 h</span><span class="case-result">Review short-term storage</span>
+        </button>
+      </div>
+      <div class="scenarios" id="crop-scenarios" hidden></div>
+    </section>
+
+    <section id="project" class="section" aria-labelledby="project-title">
+      <div class="section-heading">
+        <h2 id="project-title">Project methodology</h2>
+        <p>Team 13’s design-thinking prototype demonstrates how a low-cost monitor could help growers review postharvest storage conditions.</p>
+      </div>
+      <div class="project-grid">
+        <section class="panel project-card">
+          <h3>Objectives</h3>
+          <p>Compare storage conditions across crops, demonstrate how pulp temperature lags changes in air temperature, and make the controller’s recommended action visible.</p>
+        </section>
+        <section class="panel project-card">
+          <h3>How it works</h3>
+          <p>A thermal and moisture model advances the batch. A simulated DHT22 samples the air, and the ESP32 logic evaluates those readings and the harvest timer. The OLED and history chart update from the same batch.</p>
+        </section>
+        <section class="panel project-card">
+          <h3>How to evaluate it</h3>
+          <p>Run the report cases, compare the controller’s actions with published storage targets, and use the 60-second tour to follow air exchange, recovery and condensation.</p>
+          <a href="#verification">View the verification table <span aria-hidden="true">↘</span></a>
+        </section>
+      </div>
+    </section>
+
+    <section id="verification" class="section" aria-labelledby="verification-title">
+      <div class="section-heading">
+        <h2 id="verification-title">Tomato data verification</h2>
+        <p>UC Davis recommends 12.5–15 °C and 90–95% relative humidity for mature-green tomatoes. Storage and ripening targets depend on maturity.</p>
+      </div>
+      <div class="panel verification">
+        <div class="verification-table" tabindex="0" role="region" aria-label="Tomato test case verification table">
+          <table>
+            <thead><tr><th scope="col">Report readings</th><th scope="col">Prototype action</th><th scope="col">Comparison with UC Davis storage targets</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">12 °C · 92% RH · 10 h</th><td>Continue monitoring in the report case</td><td>0.5 °C below the mature-green optimum. RH is within range. The live controller flags this cold reading for review.</td></tr>
+              <tr><th scope="row">20 °C · 90% RH · 24 h</th><td>Review short-term storage</td><td>Warm for storage. 20 °C is suitable for deliberate ripening. RH is within range.</td></tr>
+              <tr><th scope="row">32 °C · 70% RH · 12 h</th><td>Check cold-storage options</td><td>Hotter and drier than the storage targets. Above 25 °C during ripening can yield softer fruit.</td></tr>
+              <tr><th scope="row">32 °C · 70% RH · 60 h</th><td>Sell soon</td><td>The same heat and low RH concerns apply. The action follows the team's 48 h cutoff.</td></tr>
+              <tr><th scope="row">14 °C · 92% RH · 110 h</th><td>Sell soon</td><td>Temperature and RH both match the targets. The action follows the team's 96 h cutoff.</td></tr>
+              <tr><th scope="row">14 °C · 98% RH · 20 h</th><td>Review short-term storage</td><td>Temperature matches the target. Prolonged high humidity or condensation can encourage surface mold.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The report uses 85% RH as its lower limit and 48 h and 96 h as project cutoffs. UC Davis describes up to 14 days before ripening at 12.5 °C under its stated conditions. The simulator tracks hours since harvest, while published durations refer to time held under specific conditions. <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/tomato">UC Davis tomato fact sheet</a></p>
+      </div>
+    </section>
+
+    <section id="rules" class="section" aria-labelledby="rules-title">
+      <div class="section-heading">
+        <h2 id="rules-title">Tomato prototype rules</h2>
+        <p>Report presets reproduce the original rules. The live controller applies persistence bands for noisy readings and adds a cold review below 12.5 °C.</p>
+      </div>
+      <ol class="rule-list panel">
+        <li data-rule="sell"><strong>Sell soon</strong><span>Past 96 h, or above 25 °C and past 48 h.</span></li>
+        <li data-rule="cool"><strong>Check cold-storage options</strong><span>Above 25 °C with 48 h or less since harvest.</span></li>
+        <li data-rule="review"><strong>Review short-term storage</strong><span>Above 15 °C through 25 °C, outside 85–95% RH, or past 48 h through 96 h.</span></li>
+        <li data-rule="monitor"><strong>Conditions acceptable: continue monitoring</strong><span>15 °C or lower, 85–95% RH, and 48 h or less since harvest.</span></li>
+      </ol>
+      <p class="rule-note">The team chose the 85% RH lower limit and the 48 h and 96 h cutoffs for this tomato prototype. Use the guidance alongside a visual check of the produce.</p>
+      <p class="rule-note">In live mode, the warm and hot alerts enter above 15 °C and 25 °C. They clear at 14.5 °C and 24.5 °C.</p>
+      <p class="rule-note">Humidity alerts enter below 85% RH or above 95% RH. The low alert clears at 86% RH and the high alert clears at 94% RH.</p>
+    </section>
+    <section id="assumptions" class="section" aria-labelledby="assumptions-title">
+      <div class="section-heading"><h2 id="assumptions-title">Assumptions and limitations</h2></div>
+      <div class="panel verification">
+        <p>A lumped model uses one air point and one pulp temperature. The closed-air time constant is 3 h and the pulp time constant is 8 h. Moisture follows a Magnus saturation curve, with excess vapor tracked as condensate. Airflow, packaging geometry, and heat of condensation are omitted. <a href="https://cdn.knmi.nl/knmi/pdf/bibliotheek/knmipubDIV/handboekwaarnemingen.pdf">KNMI observation handbook</a></p>
+        <p>Quality loss uses an assumed Q10 of 2.3 with illustrative moisture and chilling factors. The cold-stress multiplier fades above the crop's chilling threshold with a 48 h time constant. Accrued quality loss stays in the index. Cucumber mode uses an assumed yellowing multiplier near ripening tomatoes. The model has no batch-level calibration or validation. <a href="https://repositorio.ucp.pt/entities/publication/30b2b851-58fb-4b71-acd8-3fcc3695ced7">Tomato quality experiment</a> · <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/cucumber">UC Davis cucumber guidance</a></p>
+        <p>The manufacturer specifies nominal accuracy around ±0.5 °C and typical ±2% RH under stated non-condensing test conditions. Errors vary at humidity extremes. The demo polls every two real seconds while running and simulates bias, drift, and missed reads. <a href="https://www.aosong.com/uploadfiles/2025/04/20250417105409216.pdf">Aosong AM2302 technical manual</a></p>
+        <p><a href="showcase.html">Printable architecture and demo Q&amp;A</a> · <a href="offline-sources.pdf">Offline source notes (PDF)</a></p>
+      </div>
+    </section>
+  </main>
+  <aside class="tour-tray" id="tour-tray" aria-label="Showcase tour" hidden>
+    <p id="tour-status" role="status"></p>
+    <div><a href="#history">View live chart</a><a href="#model">View model</a><button type="button" id="tour-tray-action">Stop tour</button></div>
+  </aside>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <strong>Shared Crop Storage Monitoring</strong>
+      <span>DTAI project · Team 13 · JK Lakshmipat University</span>
+    </div>
+  </footer>
+</body>
+</html>

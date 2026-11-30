@@ -1,0 +1,242 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 3 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 595 842 ]
+/Parent 2 0 R
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R ]
+/Contents <<
+/Length 4194
+>>
+stream
+0.15 0.08 0.22 rg 0 737 595 105 re f
+BT 0.88 0.76 1 rg /F2 10 Tf 1 0 0 1 43 812 Tm (DTAI  /  TEAM 13) Tj ET
+BT 1 1 1 rg /F2 27 Tf 1 0 0 1 43 775 Tm (Offline source notes) Tj ET
+BT 0.93 0.87 1 rg /F1 11 Tf 1 0 0 1 44 752 Tm (Shared Crop Storage Monitor) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 700 Tm (Mature-green tomato) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 679 Tm (UC Davis recommends 12.5 to 15 deg C and 90 to 95% relative humidity.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 663 Tm (Its cited storage duration is up to 14 days at 12.5 deg C before ripening.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 647 Tm (Sustained high humidity or condensation can promote surface molds.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 631 Tm (The report's 85% RH, 48 h and 96 h values are controller assumptions.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 615 Tm (UC Davis Postharvest Research and Extension Center | Tomato) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 580 Tm (Cucumber and mature-green mango) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 559 Tm (Cucumber: 10 to 12.5 deg C, 95% RH and typically less than 14 days.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 543 Tm (Ethylene from nearby ripening produce can accelerate cucumber yellowing.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 527 Tm (Mature-green mango: 13 deg C, 90 to 95% RH. Potential storage in air at) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 511 Tm (13 deg C is two to four weeks, depending on cultivar and maturity.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 495 Tm (UC Davis | Cucumber) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 159 495 Tm (UC Davis | Mango) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 460 Tm (Air sensor) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 439 Tm (Aosong lists a 2-second sampling period for the AM2302 \(DHT22\).) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 423 Tm (Nominal temperature accuracy is about +/-0.5 deg C. Typical RH error) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 407 Tm (is about +/-2 percentage points in the central range under the stated) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 391 Tm (non-condensing test conditions and is larger near the extremes.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 375 Tm (Guangzhou Aosong Electronics | AM2302 Technical Manual, Tables 2-4) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 340 Tm (Condensation calculation) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 319 Tm (The simulator uses the WMO saturation-pressure approximation above water.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 303 Tm (For T in deg C, e_s in hPa = 6.112 exp[17.62 T / \(243.12 + T\)].) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 287 Tm (The model converts saturation pressure to vapor density and caps RH at 100%.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 271 Tm (KNMI | Handbook for Meteorological Observations, PDF page 497) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 236 Tm (Quality estimate) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 215 Tm (The tomato experiment measured colour, firmness and weight loss across) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 199 Tm (storage temperatures. The demo's Q10 of 2.3, quality cutoff of 30/100,) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 183 Tm (and thermal time constants remain illustrative model assumptions.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 167 Tm (Pinheiro et al., Journal of Food Engineering 114 \(2013\), pp. 338-345) Tj ET
+BT 0.33 0.17 0.52 rg /F2 9 Tf 1 0 0 1 43 57 Tm (Team 13 reference summary for the showcase.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 9 Tf 1 0 0 1 43 41 Tm (Source links open the original references when internet access is available.) Tj ET
+q
+0.95 0.92 0.98 rg 43 74 509 68 re f
+BT 0.30 0.15 0.48 rg /F2 13 Tf 1 0 0 1 55 124 Tm (Worked simulator example) Tj ET
+BT 0.16 0.11 0.21 rg /F2 11 Tf 1 0 0 1 55 105 Tm (14 ∞C, 92% RH, 110 h: 74/100 quality, about 8 modeled days, Sell soon.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 10 Tf 1 0 0 1 55 87 Tm (The controller acts at its project cutoff. The estimate uses the modeled quality threshold.) Tj ET
+Q
+
+endstream
+>>
+endobj
+4 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 43 613 518 625 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057postharvest\056ucdavis\056edu\057produce\055facts\055sheets\057tomato)
+>>
+/P 3 0 R
+>>
+endobj
+5 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 43 493 145 505 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057postharvest\056ucdavis\056edu\057produce\055facts\055sheets\057cucumber)
+>>
+/P 3 0 R
+>>
+endobj
+6 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 159 493 246 505 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057postharvest\056ucdavis\056edu\057produce\055facts\055sheets\057mango)
+>>
+/P 3 0 R
+>>
+endobj
+7 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 43 373 518 385 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057www\056aosong\056com\057uploadfiles\0572025\05704\05720250417105409216\056pdf)
+>>
+/P 3 0 R
+>>
+endobj
+8 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 43 269 518 281 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057cdn\056knmi\056nl\057knmi\057pdf\057bibliotheek\057knmipubDIV\057handboekwaarnemingen\056pdf\043page\075497)
+>>
+/P 3 0 R
+>>
+endobj
+9 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 43 165 518 177 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057repositorio\056ucp\056pt\057entities\057publication\05730b2b851\05558fb\0554b71\055acd8\0553fcc3695ced7)
+>>
+/P 3 0 R
+>>
+endobj
+10 0 obj
+<<
+/Length 3795
+>>
+stream
+0.15 0.08 0.22 rg 0 737 595 105 re f
+BT 0.88 0.76 1 rg /F2 10 Tf 1 0 0 1 43 812 Tm (DTAI  /  TEAM 13) Tj ET
+BT 1 1 1 rg /F2 27 Tf 1 0 0 1 43 775 Tm (Offline source notes) Tj ET
+BT 0.93 0.87 1 rg /F1 11 Tf 1 0 0 1 44 752 Tm (Shared Crop Storage Monitor) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 700 Tm (Mature-green tomato) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 679 Tm (UC Davis recommends 12.5 to 15 deg C and 90 to 95% relative humidity.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 663 Tm (Its cited storage duration is up to 14 days at 12.5 deg C before ripening.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 647 Tm (Sustained high humidity or condensation can promote surface molds.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 631 Tm (The report's 85% RH, 48 h and 96 h values are controller assumptions.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 615 Tm (UC Davis Postharvest Research and Extension Center | Tomato) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 580 Tm (Cucumber and mature-green mango) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 559 Tm (Cucumber: 10 to 12.5 deg C, 95% RH and typically less than 14 days.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 543 Tm (Ethylene from nearby ripening produce can accelerate cucumber yellowing.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 527 Tm (Mature-green mango: 13 deg C, 90 to 95% RH. Potential storage in air at) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 511 Tm (13 deg C is two to four weeks, depending on cultivar and maturity.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 495 Tm (UC Davis | Cucumber) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 159 495 Tm (UC Davis | Mango) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 460 Tm (Air sensor) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 439 Tm (Aosong lists a 2-second sampling period for the AM2302 \(DHT22\).) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 423 Tm (Nominal temperature accuracy is about +/-0.5 deg C. Typical RH error) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 407 Tm (is about +/-2 percentage points in the central range under the stated) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 391 Tm (non-condensing test conditions and is larger near the extremes.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 375 Tm (Guangzhou Aosong Electronics | AM2302 Technical Manual, Tables 2-4) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 340 Tm (Condensation calculation) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 319 Tm (The simulator uses the WMO saturation-pressure approximation above water.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 303 Tm (For T in deg C, e_s in hPa = 6.112 exp[17.62 T / \(243.12 + T\)].) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 287 Tm (The model converts saturation pressure to vapor density and caps RH at 100%.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 271 Tm (KNMI | Handbook for Meteorological Observations, PDF page 497) Tj ET
+BT 0.30 0.15 0.48 rg /F2 14 Tf 1 0 0 1 43 236 Tm (Quality estimate) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 215 Tm (The tomato experiment measured colour, firmness and weight loss across) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 199 Tm (storage temperatures. The demo's Q10 of 2.3, quality cutoff of 30/100,) Tj ET
+BT 0.16 0.11 0.21 rg /F1 11 Tf 1 0 0 1 43 183 Tm (and thermal time constants remain illustrative model assumptions.) Tj ET
+BT 0.33 0.17 0.52 rg /F1 9 Tf 1 0 0 1 43 167 Tm (Pinheiro et al., Journal of Food Engineering 114 \(2013\), pp. 338-345) Tj ET
+BT 0.33 0.17 0.52 rg /F2 9 Tf 1 0 0 1 43 57 Tm (Team 13 reference summary for the showcase.) Tj ET
+BT 0.16 0.11 0.21 rg /F1 9 Tf 1 0 0 1 43 41 Tm (Source links open the original references when internet access is available.) Tj ET
+endstream
+endobj
+11 0 obj
+<<
+/Producer (pypdf)
+/Title (Shared Crop Storage Monitor \055 Offline source notes)
+/Author (DTAI showcase reference notes)
+>>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000123 00000 n 
+0000004695 00000 n 
+0000004921 00000 n 
+0000005149 00000 n 
+0000005375 00000 n 
+0000005609 00000 n 
+0000005873 00000 n 
+0000006133 00000 n 
+0000009981 00000 n 
+trailer
+<<
+/Size 12
+/Root 1 0 R
+/Info 11 0 R
+>>
+startxref
+10124
+%%EOF
